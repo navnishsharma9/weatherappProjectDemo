@@ -1,0 +1,4 @@
+{
+  "name": "Weather App",
+  "description": "Simple Express weather lookup app using the OpenWeatherMap API."
+}

@@ -1,20 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weather app</title>
-    <link rel="stylesheet" href="index.css">
-</head>
-
-<body>
-    <form action="/" method="post">
-        <label for="cityInput">City Name:</label>
-        <input id="cityInput" type="text" name="cityName">
-        <button type="submit">Go</button>
-    </form>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atmos — Weather App</title>
+    <meta name="description" content="Real-time weather dashboard powered by OpenWeatherMap Current Weather, 5-Day Forecast, Geocoding, Air Pollution, and Weather Map APIs." />
+    <meta property="og:title" content="Atmos — Weather App" />
+    <meta property="og:description" content="Real-time weather dashboard powered by OpenWeatherMap Current Weather, 5-Day Forecast, Geocoding, Air Pollution, and Weather Map APIs." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('atmos_theme_v1');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || ((!saved || saved === 'system') && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6F8FB] text-slate-900 antialiased dark:bg-[#0B1120] dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
